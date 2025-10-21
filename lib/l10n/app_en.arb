@@ -1,0 +1,82 @@
+{
+"language":"Language",
+
+"dark":"Dark",
+
+"arabic":"Arabic",
+
+"english":"English",
+
+"theme":"Theme",
+
+"light":"Light",
+
+"logout":"Logout",
+
+"personalize":"Personalize Your Experience",
+"choose":"Choose your preferred theme and language to get started with a comfortable,tailored experience that suits your style",
+
+"lets":"Let's Start",
+
+"fir":"Find Events That Inspire You",
+
+"sec":"Dive into a world of events crafted to fit your unique interests. Whether you're into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you",
+
+"third":"Effortless Event Planning",
+"fourth":"Take the hassle out of organizing events with our all-in-one planning tools. From setting up invites and managing RSVPs to scheduling reminders and coordinating details, we’ve got you covered. Plan with ease and focus on what matters – creating an unforgettable experience for you and your guests",
+
+"fifth":"Connect with Friends & Share Moments",
+"sixth":"Make every event memorable by sharing the experience with others. Our platform lets you invite friends, keep everyone in the loop, and celebrate moments together. Capture and share the excitement with your network, so you can relive the highlights and cherish the memories",
+
+"home":"Home",
+"favorite":"Favorite",
+"map":"Map",
+"profile":"Profile",
+"welcome":"Welcome Back",
+
+"sport_icon":"Sport",
+"book_club_icon":"Book Club",
+"birthday_icon":"Birthday",
+"meeting_icon":"Meeting",
+"game_icon":"Gaming",
+"work_shop_icon":"Work Shop",
+"eating_icon":"Eating",
+"holiday_icon":"Holiday",
+"exhibition_icon":"Exhibition",
+"all_icon":"All",
+"search_for_event":"Search for event",
+"email":"Email",
+"password":"Password",
+"forget_password":"Forget password",
+"log_in":"Login ",
+"do_not_have_account":"Don't Have Account",
+"create_account":"Create Account",
+"or":"Or",
+"log_in_with_google":"Login With Google",
+"name":"Name",
+"re_password":"Re Password",
+"already_have_account":"Already Have Account",
+"reset_password":"Reset Password",
+"register":"Register",
+
+"create_event":"Create Event",
+"title":"Title",
+"event_title":"Event Title",
+"event_description":"Event Description",
+"event_time":"Event Time",
+"event_date":"Event Date",
+"choose_time":"Choose Time",
+"choose_date":"Choose Date",
+"description":"Description",
+"location":"Location",
+"choose_event_location":"Choose Event Location",
+"add_event":"Add Event",
+"successfully":"Successfully",
+"the_event_was_successfully_registered":"The event was successfully registered",
+"no_event_found":"No event found"
+
+
+
+
+
+}
