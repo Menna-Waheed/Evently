@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently/provider/app_language_provider.dart';
 import 'package:evently/provider/app_theme_provider.dart';
 import 'package:evently/provider/firebase_provider.dart';
+import 'package:evently/provider/user_provider.dart';
 import 'package:evently/screens/add_event.dart';
 import 'package:evently/screens/edit_screen.dart';
 import 'package:evently/screens/forget_password.dart';
@@ -30,7 +31,8 @@ void main()async{
       providers: [
         ChangeNotifierProvider(create:  (context) => AppLanguageProvider()),
         ChangeNotifierProvider(create: (context) => AppThemeProvider(),),
-        ChangeNotifierProvider(create: (context) => FirebaseProvider(),)
+        ChangeNotifierProvider(create: (context) => FirebaseProvider(),),
+        ChangeNotifierProvider(create: (context) => UserProvider(),)
 
       ],
       child: MyApp()));

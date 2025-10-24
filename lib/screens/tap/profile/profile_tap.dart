@@ -1,8 +1,10 @@
 import 'package:evently/l10n/app_localizations.dart';
+import 'package:evently/provider/user_provider.dart';
 import 'package:evently/screens/tap/profile/language/language_bottom_sheet.dart';
 import 'package:evently/screens/tap/profile/theme/theme_bottom_sheet.dart';
 import 'package:evently/utils/app_asset.dart';
 import 'package:evently/utils/app_color.dart';
+import 'package:evently/utils/app_route.dart';
 import 'package:evently/utils/app_style.dart';
 import 'package:evently/utils/app_theme.dart';
 import 'package:evently/widget/custom_eleveted_bottom.dart';
@@ -22,7 +24,7 @@ class ProfileTap extends StatelessWidget {
     var width=MediaQuery.of(context).size.width;
     var AppLanguage=Provider.of<AppLanguageProvider>(context);
     var themeProvider=Provider.of<AppThemeProvider>(context);
-
+     var userProvider=Provider.of<UserProvider>(context);
     return Scaffold(
 
       appBar: AppBar(
@@ -35,8 +37,8 @@ class ProfileTap extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Route Acadmey',style: AppStyle.bold24white,),
-                Text('Route Acadmey@route.com',style: AppStyle.mediam16white,
+                Text(userProvider.currentUser!.name,style: AppStyle.bold24white,),
+                Text(userProvider.currentUser!.email,style: AppStyle.mediam16white,
                 // softWrap: true,
                 // overflow: TextOverflow.visible,
                 // maxLines: 2,),
@@ -143,6 +145,7 @@ class ProfileTap extends StatelessWidget {
             CustomElevetedBottom(
                 onPressed: (){
                   //todo logout
+                  Navigator.of(context).pushNamedAndRemoveUntil(AppRoute.loginScreen, (route) => false,);
                 },
 
               chiledIconWeddgit:

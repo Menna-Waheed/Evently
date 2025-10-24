@@ -73,7 +73,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profile => 'Profile';
 
   @override
-  String get welcome => 'Welcome Back';
+  String get welcome => 'Welcome Back ✨';
 
   @override
   String get sport_icon => 'Sport';

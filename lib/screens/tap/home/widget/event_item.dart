@@ -1,5 +1,6 @@
 import 'package:evently/model/event_model.dart';
 import 'package:evently/provider/firebase_provider.dart';
+import 'package:evently/provider/user_provider.dart';
 import 'package:evently/utils/app_asset.dart';
 import 'package:evently/utils/app_color.dart';
 import 'package:evently/utils/app_style.dart';
@@ -15,6 +16,7 @@ class EventItem extends StatelessWidget {
     var hight=MediaQuery.of(context).size.height;
     var width=MediaQuery.of(context).size.width;
     var faveroiteProvider=Provider.of<FirebaseProvider>(context);
+    var userProvider=Provider.of<UserProvider>(context);
     return Container(
       height: hight*0.25,
 
@@ -73,7 +75,7 @@ class EventItem extends StatelessWidget {
 
                      InkWell(
                        onTap: () {
-                         faveroiteProvider.updateFaveroiteTab(event);
+                         faveroiteProvider.updateFaveroiteTab(event,userProvider.currentUser!.id);
                        },
 
                          child:event.eventFavorite==true?

@@ -6,7 +6,9 @@ import 'package:evently/utils/dialog_utils.dart';
 import 'package:evently/utils/firebase_utils.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../provider/user_provider.dart';
 import '../utils/app_asset.dart';
 import '../utils/app_style.dart';
 import '../widget/custom_eleveted_bottom.dart';
@@ -22,13 +24,13 @@ class Register extends StatefulWidget {
 class _RegisterState extends State<Register> {
   final formKey=GlobalKey<FormState>();
 
-  TextEditingController emailController=TextEditingController();
+  TextEditingController emailController=TextEditingController(text: 'menna@gmail.com');
 
-  TextEditingController passwordController=TextEditingController();
+  TextEditingController passwordController=TextEditingController(text: '123456');
 
-   TextEditingController nameController=TextEditingController();
+   TextEditingController nameController=TextEditingController(text: 'menna');
 
-   TextEditingController RepasswordController=TextEditingController();
+   TextEditingController RepasswordController=TextEditingController(text: '123456');
 
   @override
   Widget build(BuildContext context) {
@@ -187,12 +189,16 @@ class _RegisterState extends State<Register> {
         );
         MyUser myUser= MyUser(id: credential.user?.uid??'', name:nameController.text , email: emailController.text);
         await FirebaseUtils.addUserToFirebase(myUser);
+
+        var userProvider=Provider.of<UserProvider>(context,listen: false);
+        userProvider.updateUser(myUser);
+
         DialogUtils.hidenLoading(context);
 
         DialogUtils.showMessage(context: context,
           message: 'Register successfully',title: 'Successfully',posActionName: 'ok',
             posAction: (){
-             Navigator.of(context).pushNamedAndRemoveUntil(AppRoute.homeScreen, (route)=>false);
+             Navigator.of(context).pushNamedAndRemoveUntil(AppRoute.homeScreen, (route)=>false,);
             }
         );
       } on FirebaseAuthException catch (e) {

@@ -1,5 +1,6 @@
 import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/provider/firebase_provider.dart';
+import 'package:evently/provider/user_provider.dart';
 import 'package:evently/utils/app_asset.dart';
 import 'package:evently/utils/app_color.dart';
 import 'package:evently/utils/app_route.dart';
@@ -25,7 +26,7 @@ class Login extends StatefulWidget {
 class _LoginState extends State<Login> {
   final formKey=GlobalKey<FormState>();
   TextEditingController emailController=TextEditingController(text: 'menna@gmail.com');
-  TextEditingController passwordController=TextEditingController(text: '1234567');
+  TextEditingController passwordController=TextEditingController(text: '123456');
   int? selectedIcon=0;
   int? selectedTheme=0;
   @override
@@ -280,7 +281,16 @@ class _LoginState extends State<Login> {
             email: emailController.text,
             password: passwordController.text
         );
-        await FirebaseUtils.readuserFromFirebase(credential.user?.uid??'');
+      var user=  await FirebaseUtils.readuserFromFirebase(credential.user?.uid??'');
+        if(user==null){
+          return;
+        }
+
+        var userProvider=Provider.of<UserProvider>(context,listen: false);
+        userProvider.updateUser(user);
+        var userEventProvider=Provider.of<FirebaseProvider>(context,listen: false);
+        userEventProvider.ChangeSelectedIndex(0, userProvider.currentUser!.id);
+        userEventProvider.getfavioritEevnt(userProvider.currentUser!.id);
         DialogUtils.hidenLoading(context);
 
         DialogUtils.showMessage(context: context,

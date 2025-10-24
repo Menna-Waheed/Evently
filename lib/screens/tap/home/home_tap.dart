@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/provider/firebase_provider.dart';
+import 'package:evently/provider/user_provider.dart';
 import 'package:evently/screens/tap/home/widget/event_item.dart';
 import 'package:evently/screens/tap/home/widget/event_name_item.dart';
 import 'package:evently/utils/app_asset.dart';
@@ -16,7 +17,7 @@ import '../../../provider/app_language_provider.dart';
 import '../../../provider/app_theme_provider.dart';
 
 class HomeTap extends StatefulWidget {
-   HomeTap({super.key});
+   HomeTap({super.key,});
 
   @override
   State<HomeTap> createState() => _HomeTapState();
@@ -27,14 +28,19 @@ class _HomeTapState extends State<HomeTap> {
 
   @override
   Widget build(BuildContext context) {
+      // Event event=Event(title: event.title, description: description, eventName: eventName, eventImage: eventImage, eventDateTime: eventDateTime, eventTime: eventTime);
     var hight=MediaQuery.of(context).size.height;
     var width=MediaQuery.of(context).size.width;
     var firebaseProvider=Provider.of<FirebaseProvider>(context);
-    Event event;
+    var userProvider=Provider.of<UserProvider>(context);
+     var appThemeProvider=Provider.of<AppThemeProvider>(context);
+     var appLanguageProvider=Provider.of<AppLanguageProvider>(context);
+       Event? event;
+
     firebaseProvider.getEventNameList(context);
 
       if(firebaseProvider.eventList.isEmpty){
-        firebaseProvider.getAllEvent();
+        firebaseProvider.getAllEvent(userProvider.currentUser!.id);
       }
 
 
@@ -47,49 +53,79 @@ class _HomeTapState extends State<HomeTap> {
         toolbarHeight: hight*0.1,
            automaticallyImplyLeading: false,
         backgroundColor: Theme.of(context).primaryColor,
-        title: Row(
+        title: Padding(
+          padding:  EdgeInsets.symmetric(
+            horizontal:width*0.02,
+          ),
+          child: Row(
 
-          children: [
+            children: [
 
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-
-
-              children: [
-                SizedBox(height: hight*0.01,),
-                Text(AppLocalizations.of(context)!.welcome,style: AppStyle.mediam14white,),
-                Text('Route Acadmy ',style: AppStyle.bold24white,),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
 
 
-              ],
-            ),
+                children: [
+                  SizedBox(height: hight*0.01,),
+                  Text(AppLocalizations.of(context)!.welcome,style: AppStyle.mediam14white,),
+                  Text(userProvider.currentUser!.name,style: AppStyle.bold24white,),
 
-            Spacer(),
 
-            Image.asset(AppAsset.sun,color: AppColor.whiteColor,),
-            SizedBox(width: width*0.02,),
-            Container(
-              margin: EdgeInsets.only(
-
-                left: width*0.02
+                ],
               ),
-             padding: EdgeInsets.symmetric(
-               vertical: hight*0.01,
-               horizontal: width*0.02
-             ),
-              decoration: BoxDecoration(
-                  color: AppColor.whiteColor,
-                  borderRadius: BorderRadiusGeometry.circular(8)
 
-              ),
-              child:Text('En',style: AppStyle.bold14PrimaryLight,),
-            )
+              Spacer(),
 
 
 
+                   InkWell(
+                     onTap: () {
+                       appThemeProvider.appTheme==ThemeMode.light?
+                       appThemeProvider.changeAppTheme(ThemeMode.dark):appThemeProvider.changeAppTheme(ThemeMode.light);
+                       setState(() {
+
+                       });
+                     },
+                     child: appThemeProvider.appTheme==ThemeMode.light?
+                     Image.asset(
+                      AppAsset.sun,color: AppColor.whiteColor,): Image.asset(
+                       AppAsset.moon,color: AppColor.whiteColor,),
+                   ),
 
 
-          ],
+              SizedBox(width: width*0.02,),
+              InkWell(
+                onTap: () {
+                  appLanguageProvider.language=='en'?appLanguageProvider.changeLanguage('ar'):
+                      appLanguageProvider.changeLanguage('en');
+                  setState(() {
+
+                  });
+                },
+                child: Container(
+                  margin: EdgeInsets.only(
+
+                    left: width*0.02
+                  ),
+                 padding: EdgeInsets.symmetric(
+                   vertical: hight*0.01,
+                   horizontal: width*0.02
+                 ),
+                  decoration: BoxDecoration(
+                      color: AppColor.whiteColor,
+                      borderRadius: BorderRadiusGeometry.circular(8)
+
+                  ),
+                  child:Text(appLanguageProvider.language,style: AppStyle.bold14PrimaryLight,),
+                ),
+              )
+
+
+
+
+
+            ],
+          ),
         )
 
 
@@ -127,7 +163,7 @@ class _HomeTapState extends State<HomeTap> {
                     length: firebaseProvider.eventNameList.length,
                     child: TabBar(
                       onTap: (index){
-                       firebaseProvider.ChangeSelectedIndex(index);
+                       firebaseProvider.ChangeSelectedIndex(index,userProvider.currentUser!.id);
                       } ,
                       isScrollable: true,
                         labelPadding: EdgeInsets.zero,
@@ -169,8 +205,13 @@ class _HomeTapState extends State<HomeTap> {
                      padding: const EdgeInsets.symmetric(
                        horizontal: 15
                      ),
-                     child: EventItem(
-                       event: firebaseProvider.filterEventList[index],
+                     child: InkWell(
+                       onTap: () {
+                         Navigator.pushNamed(context, AppRoute.editEventdScreen,arguments:  event!.id);
+                       },
+                       child: EventItem(
+                         event: firebaseProvider.filterEventList[index],
+                       ),
                      ),
                    );
                   },
@@ -189,5 +230,21 @@ class _HomeTapState extends State<HomeTap> {
 
   }
 
-
+  // getWidgetSelected(context,{required theme}){
+  //
+  //   return  Row(
+  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //     children: [
+  //       Text(theme,
+  //         style: AppStyle.bold20PrimaryLight,),
+  //       Icon(Icons.check,color: AppColor.primaryColorLight,)
+  //     ],
+  //   );
+  // }
+  //
+  // getWidgetUnSelected(context,{required theme}){
+  //
+  //   return   Text(theme, style: AppStyle.bold20black,);
+  //
+  // }
 }

@@ -4,8 +4,8 @@ import 'package:evently/model/user_model.dart';
 
 class FirebaseUtils {
 
-  static CollectionReference<Event> getEventCollection(){
-    return  FirebaseFirestore.instance.collection(Event.collectionName)
+  static CollectionReference<Event> getEventCollection(String uId){
+    return  getUserCollection().doc(uId).collection(Event.collectionName)
         .withConverter<Event>(
       fromFirestore:(snapshot, options) => Event.fromfirestore(snapshot.data()!),
       toFirestore:(event, options) =>event.tofirebase() ,
@@ -15,9 +15,11 @@ class FirebaseUtils {
   }
 
 
-  static Future<void> addEventToFirebase(Event event){
+
+
+  static Future<void> addEventToFirebase(Event event,String uId){
       //todo 1- create collection
-    CollectionReference<Event> collectionRef= getEventCollection();
+    CollectionReference<Event> collectionRef= getEventCollection(uId);
     //todo 2-create document
     DocumentReference<Event> documentRef= collectionRef.doc();
     //todo 3-assign auto doc id to event id
@@ -50,6 +52,11 @@ static Future<MyUser?> readuserFromFirebase(String id)async{
   var quarySnapshot=  await getUserCollection().doc(id).get();
   return quarySnapshot.data();
 }
+
+  static Future<Event?> readEventFromFirebase(String uId,String id)async{
+    var quarySnapshot=  await getEventCollection(uId).doc(id).get();
+    return quarySnapshot.data();
+  }
 
 
 }

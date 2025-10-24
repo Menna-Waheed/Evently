@@ -1,6 +1,7 @@
 import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/model/event_model.dart';
 import 'package:evently/provider/firebase_provider.dart';
+import 'package:evently/provider/user_provider.dart';
 import 'package:evently/utils/app_asset.dart';
 import 'package:evently/utils/app_color.dart';
 import 'package:evently/utils/app_style.dart';
@@ -21,14 +22,14 @@ class _LoveTapState extends State<LoveTap> {
   TextEditingController searchController=TextEditingController();
 
    late FirebaseProvider firebaseProvider;
-
+    late UserProvider userProvider;
    @override
   void initState() {
     // TODO: implement initState
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback(
       (timeStamp) {
-        firebaseProvider.getfavioritEevnt();
+        firebaseProvider.getfavioritEevnt(userProvider.currentUser!.id);
       },
     );
 
@@ -40,6 +41,7 @@ class _LoveTapState extends State<LoveTap> {
     var hight=MediaQuery.of(context).size.height;
     var width=MediaQuery.of(context).size.width;
     firebaseProvider=Provider.of<FirebaseProvider>(context);
+    userProvider=Provider.of<UserProvider>(context);
     return SafeArea(
       child: Padding(
         padding:  EdgeInsets.symmetric(

@@ -73,7 +73,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profile => 'الصفحه الشخصيه';
 
   @override
-  String get welcome => 'مرحبا بعودتك';
+  String get welcome => '✨مرحبا بعودتك';
 
   @override
   String get sport_icon => 'رياضه';

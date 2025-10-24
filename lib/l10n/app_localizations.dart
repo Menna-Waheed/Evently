@@ -221,7 +221,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcome.
   ///
   /// In en, this message translates to:
-  /// **'Welcome Back'**
+  /// **'Welcome Back ✨'**
   String get welcome;
 
   /// No description provided for @sport_icon.
